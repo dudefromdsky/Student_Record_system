@@ -1,6 +1,9 @@
 #Student Record Management system
 import json
 
+students = []
+
+
 def menu():
     print("\nSTUDENT RECORD MANAGEMENT SYSTEM")
     print("1.Add student")
@@ -9,13 +12,14 @@ def menu():
     print("4.Update student")
     print("5.Delete student")
     print("6.Exit")
+    
 
 def add_student():
     global student
     student_id = input("Enter Student ID: ")
     name = input("Enter student name: ")
     age = input("Enter student age: ")
-    course = input("Enter student courses: ")
+    course = input("Enter student course: ")
 
     student = {
         "id": student_id,
@@ -28,7 +32,7 @@ def add_student():
 
     print("Student added successfully!") 
 
-students = []
+
 
 def view_students():
     if len(students) == 0:
@@ -100,9 +104,16 @@ def load_students():
     global students
     try:
         with open("students.txt", "r") as file:
+            students = json.load(file)
     except FileNotFoundError:
-        students =[]
-        load_students()
+        students = []
+    except json.JSONDecodeError:
+        print("Warning: File is corrupted. Starting with empty records.")
+        students = []
+
+load_students()
+
+        
 
 while True:
     menu()
@@ -124,7 +135,7 @@ while True:
         delete_student()
 
     elif choice == "6":
-        save_students
+        save_students()
         print ("Data saved.Goodbye")
         break
     else:

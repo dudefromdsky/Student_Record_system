@@ -1,0 +1,22 @@
+#Ignore Student data and sensitive files
+students.txt
+
+#Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+
+#IDE / Editor files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+#Logs
+*.log
