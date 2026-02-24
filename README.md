@@ -29,7 +29,7 @@ This project demonstrates understanding of:
 
 ---
 
-### system Architecture
+## system Architecture
 
 ### Data Model
 
@@ -42,3 +42,13 @@ Each student record is stored as a dictionary:
     "age": "19",
     "course": "Computer Science"
 }
+
+### All student are stored in a list 
+students = [ {...}, {...} ]
+
+## To run the program
+Run:
+python main.py
+
+## Author
+Fakunle Azeezat 
